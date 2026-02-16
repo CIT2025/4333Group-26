@@ -32,7 +32,7 @@
                     <RowDefinition />
                     <RowDefinition />
                     <RowDefinition />
-                    <RowDefinition />
+					<RowDefinition/>
                     <RowDefinition />
                     <RowDefinition />
                     <RowDefinition />
@@ -50,11 +50,15 @@
                     <RowDefinition />
                 </Grid.RowDefinitions>
 
-                <!-- Места для добавления элементов управления -->
-
-                <!---->
-
-            </Grid>
+				<Button Grid.Row="9"
+						Content="Информация об авторе"
+						Background="Red"
+				        HorizontalAlignment="Center"
+				        VerticalAlignment="Center"
+				        Width="150"
+				        Height="30"
+				/>
+			</Grid>
         </Grid>
     </Grid>
 </Window>
