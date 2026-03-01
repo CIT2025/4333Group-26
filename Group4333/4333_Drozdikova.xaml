@@ -6,6 +6,13 @@
         xmlns:local="clr-namespace:Group4333"
         mc:Ignorable="d"
         Title="4333_Дроздикова" Height="450" Width="800">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Width" Value="200"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Foreground" Value="white"/>
+        </Style>
+    </Window.Resources>
     <Grid>
         <Grid.Background>
             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -13,6 +20,10 @@
                 <GradientStop Color="#FFE0E0E0" Offset="1"/>
             </LinearGradientBrush>
         </Grid.Background>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
 
         <Border Margin="20" 
             Background="White" 
@@ -48,5 +59,9 @@
                        HorizontalAlignment="Center"/>
             </StackPanel>
         </Border>
+        <StackPanel Orientation="Vertical" Grid.Row="1">
+            <Button Background="BlueViolet">Импорт данных</Button>
+            <Button Background="Green">Экспорт в Excel</Button>
+        </StackPanel>
     </Grid>
 </Window>
