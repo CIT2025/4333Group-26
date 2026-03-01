@@ -49,11 +49,7 @@
                     <RowDefinition />
                     <RowDefinition />
                 </Grid.RowDefinitions>
-
-                <!-- Места для добавления элементов управления -->
-
-                <!---->
-
+                <Button Grid.Row="10" Click="Show_Student">Смотреть студента</Button>
             </Grid>
         </Grid>
     </Grid>
