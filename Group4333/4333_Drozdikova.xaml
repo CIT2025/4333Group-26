@@ -60,8 +60,9 @@
             </StackPanel>
         </Border>
         <StackPanel Orientation="Vertical" Grid.Row="1">
-            <Button Background="BlueViolet">Импорт данных</Button>
+            <Button Background="BlueViolet" Click="Import_Button">Импорт данных</Button>
             <Button Background="Green">Экспорт в Excel</Button>
         </StackPanel>
+        <StackPanel x:Name="data" Height="800"/>
     </Grid>
 </Window>
