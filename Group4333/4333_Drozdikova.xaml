@@ -63,6 +63,5 @@
             <Button Background="BlueViolet" Click="Import_Button">Импорт данных</Button>
             <Button Background="Green">Экспорт в Excel</Button>
         </StackPanel>
-        <StackPanel x:Name="data" Height="800"/>
     </Grid>
 </Window>

@@ -1,4 +1,5 @@
-﻿using Microsoft.Win32;
+﻿using Group4333.Models;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -58,13 +59,37 @@ namespace Group4333
                 for (int i = 0; i < _rows; i++)
                 {
                     list[i, j] = ObjWorkSheet.Cells[i + 1, j + 1].Text;
-                    data.Children.Add(new TextBlock { Text = list[i, j] });
-
                 }
             }
             ObjWorkBook.Close(false, Type.Missing, Type.Missing);
             ObjWorkExcel.Quit();
             GC.Collect();
+
+            // Работа с БД
+            try
+            {
+                using (var db = new IsrpoLaba3DbContext())
+                {
+                    for (int i = 1; i < _rows; i++)
+                    {
+                        //Загружаем данные
+                        db.Users.Add(new User()
+                        {
+                            Role = list[i, 0],
+                            FullName = list[i, 1],
+                            Login = list[i, 2],
+                            Password = list[i, 3]
+                        });
+                    }
+                    db.SaveChanges();
+                    var users = db.Users.ToList();
+                    MessageBox.Show($"База данных подключена! Загружено пользователей: {users.Count}");
+                }
+            }
+            catch (System.Exception ex)
+            {
+                MessageBox.Show($"Ошибка подключения к БД: {ex.Message}");
+            }
         }
     }
 }
