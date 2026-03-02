@@ -91,5 +91,67 @@ namespace Group4333
                 MessageBox.Show($"Ошибка подключения к БД: {ex.Message}");
             }
         }
+
+        private void Export_Button(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                using (var db = new IsrpoLaba3DbContext())
+                {
+                    var users = db.Users.ToList();
+                    // Группируем по ролям
+                    var usersCategories = users.GroupBy(s => s.Role.Trim()).ToList();
+
+                    // Создаем Excel
+                    var app = new Excel.Application();
+                    app.SheetsInNewWorkbook = usersCategories.Count;
+                    Excel.Workbook workbook = app.Workbooks.Add(Type.Missing);
+
+                    for (int i = 0; i < usersCategories.Count; i++)
+                    {
+                        int startRowIndex = 1;
+                        var currentGroup = usersCategories[i]; // Текущая группа
+                        Excel.Worksheet worksheet = app.Worksheets.Item[i + 1];
+
+                        string roleName = currentGroup.Key.Trim();
+                        worksheet.Name = roleName;
+
+                        // Заголовок
+                        Excel.Range headerRange = worksheet.Range[worksheet.Cells[1, 1], worksheet.Cells[1, 2]];
+                        headerRange.Merge();
+                        headerRange.Value = $"Роль: {roleName}";
+                        headerRange.HorizontalAlignment = Excel.XlHAlign.xlHAlignCenter;
+                        headerRange.Font.Bold = true;
+                        headerRange.Font.Size = 12;
+                        startRowIndex++;
+
+                        // Заголовки колонок
+                        worksheet.Cells[startRowIndex, 1] = "Логин";
+                        worksheet.Cells[startRowIndex, 2] = "Пароль";
+                        startRowIndex++;
+
+                        foreach (User user in currentGroup)
+                        {
+                            worksheet.Cells[startRowIndex, 1] = user.Login?.Trim();
+                            worksheet.Cells[startRowIndex, 2] = user.Password?.Trim();
+                            startRowIndex++;
+                        }
+
+                        // Формула подсчета количества пользователей
+                        worksheet.Cells[startRowIndex, 1].Formula = $"=ЧСТРОК(A3:A{startRowIndex - 1})";
+                        worksheet.Cells[startRowIndex, 1].Font.Bold = true;
+
+                        // Автоподбор ширины колонок
+                        worksheet.Columns.AutoFit();
+                    }
+
+                    app.Visible = true; // Показываем Excel
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка: {ex.Message}\n\nДетали: {ex.InnerException?.Message}");
+            }
+        }
     }
 }
