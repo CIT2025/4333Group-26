@@ -13,7 +13,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-
+using System.Security.Cryptography;
 using Excel = Microsoft.Office.Interop.Excel;
 
 namespace Group4333
@@ -26,6 +26,23 @@ namespace Group4333
         public _4333_Drozdikova()
         {
             InitializeComponent();
+        }
+
+        private string HashPassword(string password)
+        {
+            using (SHA256 sha256Hash = SHA256.Create())
+            {
+                // Преобразуем строку в байты
+                byte[] bytes = sha256Hash.ComputeHash(Encoding.UTF8.GetBytes(password));
+
+                // Конвертируем байты в строку
+                StringBuilder builder = new StringBuilder();
+                for (int i = 0; i < bytes.Length; i++)
+                {
+                    builder.Append(bytes[i].ToString("x2"));
+                }
+                return builder.ToString();
+            }
         }
 
         private void Import_Button(object sender, RoutedEventArgs e)
@@ -78,7 +95,7 @@ namespace Group4333
                             Role = list[i, 0],
                             FullName = list[i, 1],
                             Login = list[i, 2],
-                            Password = list[i, 3]
+                            Password = HashPassword(list[i, 3])
                         });
                     }
                     db.SaveChanges();
@@ -154,4 +171,5 @@ namespace Group4333
             }
         }
     }
+
 }
