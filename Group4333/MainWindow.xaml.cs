@@ -6,5 +6,10 @@ namespace Group4333
     {
         public MainWindow()
             => InitializeComponent();
+
+        private void Show_Student(object sender, RoutedEventArgs e)
+        {
+            new _4333_Drozdikova().Show();
+        }
     }
 }
