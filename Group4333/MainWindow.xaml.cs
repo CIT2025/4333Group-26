@@ -6,5 +6,11 @@ namespace Group4333
     {
         public MainWindow()
             => InitializeComponent();
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            var infoWindow = new Nurgalimov_4333();
+            infoWindow.ShowDialog();
+        }
     }
 }
