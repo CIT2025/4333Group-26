@@ -8,53 +8,53 @@
         Title="Инструментальные Средства Разработки Программного Обеспечения" 
         Height="700" 
         Width="800">
-    <Grid>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
-            <TextBlock Text="Студенты группы 4333"
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="ахметова з.и." 
+                       FontSize="18" 
+                       FontWeight="Bold" 
                        HorizontalAlignment="Center"
-                       VerticalAlignment="Center"
-                       FontSize="15px" 
-                       Grid.Row="0" />
+                       Margin="0,0,0,10"/>
+        </StackPanel>
 
-            <Grid Grid.Row="1">
-                <Grid.RowDefinitions>
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                </Grid.RowDefinitions>
+        <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Button Content="📥 Импорт данных из Excel" 
+                    Width="250" Height="40" 
+                    Margin="5"
+                    Click="ImportButton_Click"/>
 
-                <!-- Места для добавления элементов управления -->
+            <Button Content="📤 Экспорт в Excel" 
+                    Width="250" Height="40" 
+                    Margin="5"
+                    Click="ExportButton_Click"/>
 
-                <!---->
+            <TextBlock x:Name="StatusText" 
+                       Text="Готов к работе" 
+                       Foreground="Gray"
+                       HorizontalAlignment="Center"
+                       Margin="0,20,0,0"/>
 
-            </Grid>
-        </Grid>
+            <Button Content="📦 Импорт JSON данных" 
+                    Width="250" Height="40" 
+                    Margin="5"
+                    Click="ImportJsonButton_Click"/>
+
+            <Button Content="📄 Экспорт в Word" 
+                    Width="250" Height="40" 
+                    Margin="5"
+                    Click="ExportWordButton_Click"/>
+        </StackPanel>
+
+        <ListBox Grid.Row="2" 
+                 x:Name="ServicesListBox"
+                 Height="150"
+                 DisplayMemberPath="Type"
+                 Margin="0,10,0,0"/>
     </Grid>
 </Window>
