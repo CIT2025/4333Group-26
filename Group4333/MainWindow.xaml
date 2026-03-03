@@ -16,17 +16,11 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Margin="0,0,0,20">
-            <TextBlock Text="Информация о студенте" 
+            <TextBlock Text="ахметова з.и." 
                        FontSize="18" 
                        FontWeight="Bold" 
                        HorizontalAlignment="Center"
                        Margin="0,0,0,10"/>
-
-            <TextBlock Text="Фамилия: Иванов" FontSize="14"/>
-            <TextBlock Text="Имя: Иван" FontSize="14"/>
-            <TextBlock Text="Возраст: 20 лет" FontSize="14"/>
-            <TextBlock Text="Группа: 4333" FontSize="14"/>
-            <TextBlock Text="Вариант: 1 (Excel)" FontSize="14" FontWeight="Bold"/>
         </StackPanel>
 
         <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
@@ -45,6 +39,16 @@
                        Foreground="Gray"
                        HorizontalAlignment="Center"
                        Margin="0,20,0,0"/>
+
+            <Button Content="📦 Импорт JSON данных" 
+                    Width="250" Height="40" 
+                    Margin="5"
+                    Click="ImportJsonButton_Click"/>
+
+            <Button Content="📄 Экспорт в Word" 
+                    Width="250" Height="40" 
+                    Margin="5"
+                    Click="ExportWordButton_Click"/>
         </StackPanel>
 
         <ListBox Grid.Row="2" 

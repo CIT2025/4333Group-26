@@ -18,4 +18,5 @@ namespace Group4333.Models
             return $"{Name} - {Price} руб. ({Type})";
         }
     }
+
 }
