@@ -63,8 +63,8 @@
             <Button Background="BlueViolet" Click="Import_Button">Импорт данных</Button>
             <Button Background="Green" Click="Export_Button">Экспорт в Excel</Button>
 
-            <Button Background="Orange">Импорт JSON данных</Button>
-            <Button Background="Blue">Экспорт в Word</Button>
+            <Button Background="Orange" Click="Import_JSON_Button">Импорт JSON данных</Button>
+            <Button Background="Blue" Click="ExportToWord_Button">Экспорт в Word</Button>
         </StackPanel>
     </Grid>
 </Window>

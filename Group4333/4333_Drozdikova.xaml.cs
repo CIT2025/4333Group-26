@@ -15,6 +15,9 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Security.Cryptography;
 using Excel = Microsoft.Office.Interop.Excel;
+using Word = Microsoft.Office.Interop.Word;
+using System.Text.RegularExpressions;
+
 
 namespace Group4333
 {
@@ -169,6 +172,109 @@ namespace Group4333
             {
                 MessageBox.Show($"Ошибка: {ex.Message}\n\nДетали: {ex.InnerException?.Message}");
             }
+        }
+
+
+        private void ExportToWord_Button(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                using (var db = new IsrpoLaba3DbContext())
+                {
+                    var users = db.Users.ToList();
+                    // Группируем по ролям
+                    var usersCategories = users.GroupBy(s => s.Role.Trim()).ToList();
+
+                    // Создаем Word приложение
+                    var app = new Word.Application();
+                    Word.Document document = app.Documents.Add();
+                    app.Visible = true;
+
+                    foreach (var group in usersCategories)
+                    {
+                        string roleName = group.Key.Trim();
+
+                        // Заголовок роли
+                        Word.Paragraph roleParagraph = document.Paragraphs.Add();
+                        Word.Range roleRange = roleParagraph.Range;
+                        roleRange.Text = $"Роль: {roleName}";
+                        roleRange.Font.Bold = 1;
+                        roleRange.Font.Size = 14;
+                        roleRange.InsertParagraphAfter();
+
+                        Word.Paragraph tableParagraph = document.Paragraphs.Add();
+                        Word.Range tableRange = tableParagraph.Range;
+                        Word.Table usersTable = document.Tables.Add(tableRange, group.Count() + 1, 2);
+
+                        // Оформление таблицы
+                        usersTable.Borders.InsideLineStyle = Word.WdLineStyle.wdLineStyleSingle;
+                        usersTable.Borders.OutsideLineStyle = Word.WdLineStyle.wdLineStyleSingle;
+                        usersTable.Range.Cells.VerticalAlignment = Word.WdCellVerticalAlignment.wdCellAlignVerticalCenter;
+
+                        // Заголовки колонок
+                        Word.Range cellRange = usersTable.Cell(1, 1).Range;
+                        cellRange.Text = "Логин";
+                        cellRange.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphCenter;
+                        cellRange.Font.Bold = 1;
+
+                        cellRange = usersTable.Cell(1, 2).Range;
+                        cellRange.Text = "Пароль";
+                        cellRange.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphCenter;
+                        cellRange.Font.Bold = 1;
+
+                        // Заполнение данными
+                        int rowIndex = 2; 
+                        foreach (User user in group)
+                        {
+                            // Логин
+                            cellRange = usersTable.Cell(rowIndex, 1).Range;
+                            cellRange.Text = user.Login?.Trim() ?? "";
+                            cellRange.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphCenter;
+
+                            // Пароль
+                            cellRange = usersTable.Cell(rowIndex, 2).Range;
+                            cellRange.Text = user.Password?.Trim() ?? "";
+                            cellRange.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphCenter;
+
+                            rowIndex++;
+                        }
+
+                        document.Words.Last.InsertParagraphAfter();
+                        Word.Paragraph countParagraph = document.Paragraphs.Add();
+                        Word.Range countRange = countParagraph.Range;
+                        countRange.Text = $"Количество пользователей: {group.Count()}";
+                        countRange.Font.Color = Word.WdColor.wdColorDarkRed;
+                        countRange.Font.Bold = 1;
+                        countRange.InsertParagraphAfter();
+
+                        if (!group.Key.Equals(usersCategories.Last().Key))
+                        {
+                            document.Words.Last.InsertBreak(Word.WdBreakType.wdPageBreak);
+                        }
+                    }
+
+                    Microsoft.Win32.SaveFileDialog saveFileDialog = new Microsoft.Win32.SaveFileDialog();
+                    saveFileDialog.Filter = "Word документ|*.docx";
+                    saveFileDialog.DefaultExt = "docx";
+                    saveFileDialog.FileName = $"Пользователи_{DateTime.Now:yyyyMMdd_HHmmss}";
+
+                    if (saveFileDialog.ShowDialog() == true)
+                    {
+                        document.SaveAs2(saveFileDialog.FileName);
+                        MessageBox.Show($"Документ сохранен:\n{saveFileDialog.FileName}");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при экспорте в Word: {ex.Message}");
+            }
+        }
+
+
+        private void Import_JSON_Button(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 
