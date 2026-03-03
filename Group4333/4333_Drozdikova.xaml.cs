@@ -17,6 +17,10 @@ using System.Security.Cryptography;
 using Excel = Microsoft.Office.Interop.Excel;
 using Word = Microsoft.Office.Interop.Word;
 using System.Text.RegularExpressions;
+using System.Text.Json.Serialization;
+using System.Text.Json;
+using System.IO;
+
 
 
 namespace Group4333
@@ -271,10 +275,60 @@ namespace Group4333
             }
         }
 
-
         private void Import_JSON_Button(object sender, RoutedEventArgs e)
         {
+            OpenFileDialog ofd = new OpenFileDialog()
+            {
+                DefaultExt = "*.json",
+                Filter = "JSON файл|*.json",
+                Title = "Выберите JSON файл с данными"
+            };
 
+            if (!(ofd.ShowDialog() == true))
+                return;
+
+            try
+            {
+                string jsonContent = File.ReadAllText(ofd.FileName);
+                var usersFromJson = JsonSerializer.Deserialize<List<UserJson>>(jsonContent);
+
+                using (var db = new IsrpoLaba3DbContext())
+                {
+                    foreach (var userJson in usersFromJson)
+                    {
+                        db.Users.Add(new User()
+                        {
+                            Role = userJson.Role?.Trim() ?? "",
+                            FullName = userJson.FullName?.Trim() ?? "",
+                            Login = userJson.Login?.Trim() ?? "",
+                            Password = HashPassword(userJson.Password?.Trim() ?? "")
+                        });
+                    }
+
+                    db.SaveChanges();
+                    MessageBox.Show($"Успешно импортировано {usersFromJson.Count} пользователей из JSON");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка: {ex.Message}");
+            }
+        }
+
+        //  десериализации JSON
+        public class UserJson
+        {
+            [JsonPropertyName("role")]
+            public string Role { get; set; } = string.Empty;
+
+            [JsonPropertyName("fullName")]
+            public string FullName { get; set; } = string.Empty;
+
+            [JsonPropertyName("login")]
+            public string Login { get; set; } = string.Empty;
+
+            [JsonPropertyName("password")]
+            public string Password { get; set; } = string.Empty;
         }
     }
 
