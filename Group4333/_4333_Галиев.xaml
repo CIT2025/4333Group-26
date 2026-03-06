@@ -16,8 +16,11 @@
                 </StackPanel>
             </Border>
 
-            <Button Content="Импорт данных" Width="150" Height="30" Margin="0,20,0,10" Click="ImportBtn_Click"/>
+            <Button Content="Импорт данных Excel" Width="150" Height="30" Margin="0,20,0,10" Click="ImportBtn_Click"/>
             <Button Content="Экспорт в Excel" Width="150" Height="30" Click="ExportBtn_Click"/>
+
+            <Button Content="Импорт JSON" Width="150" Height="30" Margin="0,20,0,10" Click="ImportJsonBtn_Click"/>
+            <Button Content="Экспорт в Word" Width="150" Height="30" Click="ExportWordBtn_Click"/>
         </StackPanel>
     </Grid>
 </Window>

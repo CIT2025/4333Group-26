@@ -3,6 +3,9 @@ using System.Linq;
 using System.Windows;
 using Microsoft.Win32;
 using Excel = Microsoft.Office.Interop.Excel;
+using System.IO;
+using System.Text.Json;
+using Word = Microsoft.Office.Interop.Word;
 
 namespace Group4333
 {
@@ -97,6 +100,82 @@ namespace Group4333
                     }
                     worksheet.Columns.AutoFit();
                 }
+                app.Visible = true;
+            }
+        }
+        private void ImportJsonBtn_Click(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog()
+            {
+                DefaultExt = "*.json",
+                Filter = "Файл JSON|*.json",
+                Title = "Выберите JSON файл для импорта"
+            };
+
+            if (!(ofd.ShowDialog() == true))
+                return;
+            string jsonContent = File.ReadAllText(ofd.FileName);
+
+            var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+            var importedClients = JsonSerializer.Deserialize<List<Client>>(jsonContent, options);
+
+            if (importedClients != null)
+            {
+                using (GalievContext db = new GalievContext())
+                {
+                    foreach (var client in importedClients)
+                    {
+                        db.Clients.Add(client);
+                    }
+                    db.SaveChanges();
+                }
+                MessageBox.Show("Данные из JSON успешно импортированы в базу данных!");
+            }
+        }
+        private void ExportWordBtn_Click(object sender, RoutedEventArgs e)
+        {
+            using (GalievContext db = new GalievContext())
+            {
+                var allClients = db.Clients.ToList();
+                var categories = allClients.GroupBy(c => c.Position).ToList();
+
+                var app = new Word.Application();
+                Word.Document document = app.Documents.Add();
+
+                for (int i = 0; i < categories.Count; i++)
+                {
+                    var category = categories[i];
+
+                    Word.Paragraph para = document.Paragraphs.Add();
+                    para.Range.Text = $"Должность: {category.Key}";
+                    para.Range.InsertParagraphAfter();
+
+                    Word.Table table = document.Tables.Add(para.Range, category.Count() + 1, 3);
+                    table.Borders.Enable = 1;
+
+                    table.Cell(1, 1).Range.Text = "Код сотрудника";
+                    table.Cell(1, 2).Range.Text = "ФИО";
+                    table.Cell(1, 3).Range.Text = "Логин";
+
+                    int rowIndex = 2;
+                    foreach (var client in category)
+                    {
+                        table.Cell(rowIndex, 1).Range.Text = client.ClientCode.ToString();
+                        table.Cell(rowIndex, 2).Range.Text = client.Fio;
+                        table.Cell(rowIndex, 3).Range.Text = client.Login;
+                        rowIndex++;
+                    }
+
+                    Word.Paragraph countPara = document.Paragraphs.Add();
+                    countPara.Range.Text = $"Количество сотрудников: {category.Count()}";
+                    countPara.Range.InsertParagraphAfter();
+
+                    if (i < categories.Count - 1)
+                    {
+                        document.Words.Last.InsertBreak(Word.WdBreakType.wdPageBreak);
+                    }
+                }
+
                 app.Visible = true;
             }
         }
