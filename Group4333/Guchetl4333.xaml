@@ -9,7 +9,8 @@
     <Grid Margin="20">
         <StackPanel>
             <TextBlock Text="Новое окно" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,20"/>
-            <Button Content="кнопкинг" Click="Button_Click" HorizontalAlignment="Center" Padding="10,5"/>
+            <Button Content="Импорт данных" Click="Import_Click" HorizontalAlignment="Center" Padding="10,5"/>
+            <Button Content="Экспорт в excel" Click="Export_Click" HorizontalAlignment="Center" Padding="10,5"/>
         </StackPanel>
     </Grid>
 </Window>
