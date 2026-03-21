@@ -12,6 +12,7 @@
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
+                
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
@@ -51,8 +52,8 @@
                 </Grid.RowDefinitions>
 
                 <!-- Места для добавления элементов управления -->
-
-                <!---->
+                <Button x:Name="MyBtn" Grid.Row="11" Width="100" Content="Click" Click="MyBtn_Click"/>
+                <!----> 
 
             </Grid>
         </Grid>
